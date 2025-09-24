@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study World - Premium Video Player</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 60% 70%, rgba(255, 165, 0, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Enhanced Navigation */
+        .navbar {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(25px);
+            border-bottom: 2px solid transparent;
+            background-image: linear-gradient(rgba(10, 10, 26, 0.95), rgba(10, 10, 26, 0.95)), 
+                              linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #667eea;
+            transform: scale(1.05);
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.9);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .password-modal.show {
+            display: flex;
+        }
+
+        .password-dialog {
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.95), rgba(26, 10, 46, 0.95));
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid transparent;
+            background-image: linear-gradient(135deg, rgba(15, 15, 35, 0.95), rgba(26, 10, 46, 0.95)), 
+                              linear-gradient(135deg, #667eea, #764ba2);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .password-dialog h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .password-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .password-error {
+            color: #ff6b6b;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            display: none;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            text-decoration: none;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .contact-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            padding: 2rem;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .video-section {
+            flex: 2;
+            min-width: 0;
+        }
+
+        .sidebar {
+            flex: 0 0 350px;
+            background: rgba(15, 15, 35, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 0.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-tab {
+            flex: 1;
+            padding: 0.7rem;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .sidebar-content {
+            display: none;
+        }
+
+        .sidebar-content.active {
+            display: block;
+        }
+
+        .notes-area {
+            width: 100%;
+            min-height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            color: white;
+            font-size: 0.9rem;
+            resize: vertical;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .notes-area:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .bookmark-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bookmark-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .bookmark-time {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .bookmark-note {
+            flex: 1;
+            margin: 0 1rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .bookmark-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            padding: 0.3rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .bookmark-btn:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .add-bookmark-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .bookmark-input {
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .bookmark-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            background: rgba(15, 15, 35, 0.8);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(102, 126, 234, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            background-image: linear-gradient(rgba(15, 15, 35, 0.8), rgba(15, 15, 35, 0.8)), 
+                              linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            position: relative;
+            animation: videoPlayerAppear 0.8s ease-out;
+        }
+
+        @keyframes videoPlayerAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .video-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 24px;
+            padding: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0.7;
+            animation: borderGlow 4s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            min-height: 60vh;
+            display: block;
+            border-radius: 20px 20px 0 0;
+            background: #000;
+            position: relative;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        video:hover + .video-overlay {
+            opacity: 1;
+        }
+
+        .video-controls-overlay {
+            position: absolute;
+            bottom: 60px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .video-wrapper:hover .video-controls-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .quick-action-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-action-btn:hover {
+            background: rgba(102, 126, 234, 0.9);
+            transform: scale(1.1);
+        }
+
+        .controls {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(15, 15, 35, 0.9));
+            backdrop-filter: blur(20px);
+            color: white;
+            position: relative;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .controls::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5), transparent);
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-label i {
+            color: #667eea;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2), 0 0 20px rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .url-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(102, 126, 234, 0.7);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            box-shadow: 0 6px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(255, 107, 107, 0.7);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 6px 25px rgba(46, 204, 113, 0.5);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(46, 204, 113, 0.7);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 6px 25px rgba(240, 147, 251, 0.5);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(240, 147, 251, 0.7);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            display: none;
+            backdrop-filter: blur(10px);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .success-message {
+            color: #2ecc71;
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 12px;
+            display: none;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.4rem;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .video-info {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-info.show {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .video-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .video-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .video-stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .video-stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: none;
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .main-content {
+                padding: 1rem;
+                flex-direction: column;
+            }
+            
+            .controls {
+                padding: 1.5rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .video-stats {
+                justify-content: center;
+            }
+            
+            video {
+                min-height: 40vh;
+            }
+            
+            .sidebar {
+                margin-top: 1rem;
+            }
+            
+            .password-dialog {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .loading {
+                font-size: 1.2rem;
+                padding: 2rem;
+            }
+            
+            .url-input {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .navbar {
+                padding: 1rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+        <div class="password-dialog">
+            <h2><i class="fas fa-lock"></i> Access Required</h2>
+            <p style="margin-bottom: 2rem; color: rgba(255,255,255,0.8);">Please enter the PIN to watch this video</p>
+            <input type="password" id="passwordInput" class="password-input" placeholder="Enter PIN" maxlength="4">
+            <div class="password-buttons">
+                <button onclick="verifyPassword()" class="btn btn-primary">
+                    <i class="fas fa-unlock"></i> Unlock
+                </button>
+                <button onclick="closePasswordModal()" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+            <div id="passwordError" class="password-error">
+                <p><i class="fas fa-exclamation-triangle"></i> Incorrect PIN! Please get the correct password from Krishan.</p>
+                <a href="https://t.me/censored_politicss" target="_blank" class="contact-link">
+                    <i class="fab fa-telegram"></i> Contact Krishan
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎬</span>
+                <span>Study World</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-book"></i> Courses</a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-star"></i> Premium</a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Video Section -->
+        <div class="video-section">
+            <div class="video-wrapper">
+                <video id="video" controls poster="" style="display: none;">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <div class="video-overlay"></div>
+                
+                <div class="video-controls-overlay">
+                    <button class="quick-action-btn" onclick="addBookmarkAtCurrentTime()" title="Add Bookmark">
+                        <i class="fas fa-bookmark"></i>
+                    </button>
+                    <button class="quick-action-btn" onclick="toggleNotes()" title="Toggle Notes">
+                        <i class="fas fa-sticky-note"></i>
+                    </button>
+                    <button class="quick-action-btn" onclick="fullscreen()" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+                
+                <div id="loading" class="loading">
+                    <div class="loading-spinner"></div>
+                    <div>🎬 Ready to play your premium video lesson</div>
+                </div>
+
+                <div class="controls">
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-link"></i>
+                            Video URL (M3U8 Format)
+                        </label>
+                        <input type="text" id="urlInput" class="url-input" placeholder="Enter M3U8 video URL or paste lesson URL...">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button onclick="initiateVideoLoad()" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Load Video
+                        </button>
+                        <button onclick="fullscreen()" class="btn btn-secondary">
+                            <i class="fas fa-expand"></i> Fullscreen
+                        </button>
+                        <button onclick="clearVideo()" class="btn btn-success">
+                            <i class="fas fa-broom"></i> Clear
+                        </button>
+                        <button onclick="downloadVideo()" class="btn btn-accent">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    
+                    <div id="errorMessage" class="error-message"></div>
+                    <div id="successMessage" class="success-message"></div>
+                    
+                    <div id="videoInfo" class="video-info">
+                        <h4><i class="fas fa-info-circle"></i> Video Information</h4>
+                        <div class="video-stats">
+                            <div class="video-stat">
+                                <div class="video-stat-value" id="videoQuality">-</div>
+                                <div class="video-stat-label">Quality</div>
+                            </div>
+                            <div class="video-stat">
+                                <div class="video-stat-value" id="videoDuration">-</div>
+                                <div class="video-stat-label">Duration</div>
+                            </div>
+                            <div class="video-stat">
+                                <div class="video-stat-value" id="videoFormat">-</div>
+                                <div class="video-stat-label">Format</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" onclick="switchTab('notes')">
+                    <i class="fas fa-sticky-note"></i> Notes
+                </button>
+                <button class="sidebar-tab" onclick="switchTab('bookmarks')">
+                    <i class="fas fa-bookmark"></i> Bookmarks
+                </button>
+            </div>
+            
+            <!-- Notes Tab -->
+            <div id="notesTab" class="sidebar-content active">
+                <h3 style="margin-bottom: 1rem; color: #667eea;"><i class="fas fa-edit"></i> Study Notes</h3>
+                <textarea id="notesArea" class="notes-area" placeholder="Take your study notes here...\n\n• Key points\n• Important concepts\n• Questions for review"></textarea>
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                    <button onclick="saveNotes()" class="btn btn-success" style="flex: 1; padding: 0.8rem;">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button onclick="clearNotes()" class="btn btn-secondary" style="flex: 1; padding: 0.8rem;">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Bookmarks Tab -->
+            <div id="bookmarksTab" class="sidebar-content">
+                <h3 style="margin-bottom: 1rem; color: #667eea;"><i class="fas fa-bookmark"></i> Video Bookmarks</h3>
+                <div class="add-bookmark-form">
+                    <input type="text" id="bookmarkNote" class="bookmark-input" placeholder="Bookmark description...">
+                    <button onclick="addBookmarkAtCurrentTime()" class="btn btn-primary" style="padding: 0.8rem;">
+                        <i class="fas fa-plus"></i> Add Bookmark
+                    </button>
+                </div>
+                <div id="bookmarksList">
+                    <!-- Bookmarks will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const urlInput = document.getElementById('urlInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const loading = document.getElementById('loading');
+        const videoInfo = document.getElementById('videoInfo');
+        const passwordModal = document.getElementById('passwordModal');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordError = document.getElementById('passwordError');
+        
+        let currentHls = null;
+        let isPasswordVerified = false;
+        let pendingVideoUrl = null;
+        let bookmarks = JSON.parse(localStorage.getItem('videoBookmarks')) || [];
+        let notes = localStorage.getItem('videoNotes') || '';
+        
+        // Initialize the page
+        window.addEventListener('load', function() {
+            loadSavedNotes();
+            displayBookmarks();
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const lessonUrl = urlParams.get('lessonurl');
+            
+            if (lessonUrl) {
+                let videoUrl = lessonUrl;
+                if (!videoUrl.startsWith('http://') && !videoUrl.startsWith('https://')) {
+                    videoUrl = 'https://' + videoUrl;
+                }
+                urlInput.value = videoUrl;
+                setTimeout(() => {
+                    initiateVideoLoad(videoUrl);
+                }, 500);
+            }
+        });
+        
+        // Password Protection Functions
+        function initiateVideoLoad(url = null) {
+            const videoUrl = url || urlInput.value.trim();
+            
+            if (!videoUrl) {
+                showError('Please enter a valid video URL');
+                return;
+            }
+            
+            pendingVideoUrl = videoUrl;
+            showPasswordModal();
+        }
+        
+        function showPasswordModal() {
+            passwordModal.classList.add('show');
+            passwordInput.focus();
+            passwordError.style.display = 'none';
+        }
+        
+        function closePasswordModal() {
+            passwordModal.classList.remove('show');
+            passwordInput.value = '';
+            passwordError.style.display = 'none';
+            pendingVideoUrl = null;
+        }
+        
+        function verifyPassword() {
+            const enteredPin = passwordInput.value.trim();
+            
+            if (enteredPin === '1212') {
+                isPasswordVerified = true;
+                closePasswordModal();
+                loadVideo(pendingVideoUrl);
+                showSuccess('Access granted! Loading your premium video...');
+            } else {
+                passwordError.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Add shake animation
+                passwordInput.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+            }
+        }
+        
+        // Allow Enter key for password
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifyPassword();
+            }
+        });
+        
+        // Tab Switching Functions
+        function switchTab(tabName) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.sidebar-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.sidebar-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+        
+        // Notes Functions
+        function loadSavedNotes() {
+            const notesArea = document.getElementById('notesArea');
+            notesArea.value = notes;
+        }
+        
+        function saveNotes() {
+            const notesArea = document.getElementById('notesArea');
+            notes = notesArea.value;
+            localStorage.setItem('videoNotes', notes);
+            showSuccess('Notes saved successfully!');
+        }
+        
+        function clearNotes() {
+            if (confirm('Are you sure you want to clear all notes?')) {
+                document.getElementById('notesArea').value = '';
+                notes = '';
+                localStorage.removeItem('videoNotes');
+                showSuccess('Notes cleared!');
+            }
+        }
+        
+        function toggleNotes() {
+            switchTab('notes');
+        }
+        
+        // Bookmark Functions
+        function addBookmarkAtCurrentTime() {
+            if (!video.src || video.paused) {
+                showError('Please play a video first!');
+                return;
+            }
+            
+            const currentTime = video.currentTime;
+            const note = document.getElementById('bookmarkNote')?.value || `Important point at ${formatDuration(currentTime)}`;
+            
+            const bookmark = {
+                id: Date.now(),
+                time: currentTime,
+                note: note,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            bookmarks.push(bookmark);
+            localStorage.setItem('videoBookmarks', JSON.stringify(bookmarks));
+            document.getElementById('bookmarkNote').value = '';
+            displayBookmarks();
+            showSuccess('Bookmark added at ' + formatDuration(currentTime));
+        }
+        
+        function displayBookmarks() {
+            const bookmarksList = document.getElementById('bookmarksList');
+            
+            if (bookmarks.length === 0) {
+                bookmarksList.innerHTML = '<p style="text-align: center; color: rgba(255,255,255,0.6); padding: 2rem;"><i class="fas fa-bookmark"></i><br>No bookmarks yet. Add some while watching!</p>';
+                return;
+            }
+            
+            bookmarksList.innerHTML = bookmarks.map(bookmark => `
+                <div class="bookmark-item">
+                    <div class="bookmark-time" onclick="seekToTime(${bookmark.time})">
+                        ${formatDuration(bookmark.time)}
+                    </div>
+                    <div class="bookmark-note">${bookmark.note}</div>
+                    <div class="bookmark-actions">
+                        <button class="bookmark-btn" onclick="seekToTime(${bookmark.time})" title="Jump to time">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="bookmark-btn" onclick="deleteBookmark(${bookmark.id})" title="Delete bookmark">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function seekToTime(time) {
+            if (video.src) {
+                video.currentTime = time;
+                video.play();
+                showSuccess('Jumped to ' + formatDuration(time));
+            } else {
+                showError('Please load a video first!');
+            }
+        }
+        
+        function deleteBookmark(id) {
+            bookmarks = bookmarks.filter(bookmark => bookmark.id !== id);
+            localStorage.setItem('videoBookmarks', JSON.stringify(bookmarks));
+            displayBookmarks();
+            showSuccess('Bookmark deleted!');
+        }
+        
+        // Enhanced Video Functions
+        function downloadVideo() {
+            if (!video.src) {
+                showError('Please load a video first!');
+                return;
+            }
+            
+            try {
+                const link = document.createElement('a');
+                link.href = video.src;
+                link.download = 'study-video.mp4';
+                link.click();
+                showSuccess('Download started!');
+            } catch (error) {
+                showError('Download not available for this video format.');
+            }
+        }
+
+        // Core Video Loading Function
+        function loadVideo(url = null) {
+            if (!isPasswordVerified) {
+                showError('Access denied. Please enter the correct PIN.');
+                return;
+            }
+            
+            const videoUrl = url || urlInput.value.trim();
+            
+            if (!videoUrl) {
+                showError('Please enter a valid video URL');
+                return;
+            }
+
+            // Clear previous video
+            if (currentHls) {
+                currentHls.destroy();
+                currentHls = null;
+            }
+
+            loading.innerHTML = '<div class="loading-spinner"></div><div>🔄 Loading premium video...</div>';
+            loading.style.display = 'flex';
+            video.style.display = 'none';
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            videoInfo.classList.remove('show');
+
+            // Enhanced video loading with better error handling
+            if (videoUrl.includes('.m3u8') || videoUrl.includes('m3u8')) {
+                loadHlsVideo(videoUrl);
+            } else {
+                loadRegularVideo(videoUrl);
+            }
+        }
+        
+        function loadHlsVideo(videoUrl) {
+            if (Hls.isSupported()) {
+                currentHls = new Hls({
+                    enableWorker: true,
+                    lowLatencyMode: true,
+                    backBufferLength: 90,
+                    maxBufferLength: 300,
+                    maxMaxBufferLength: 600,
+                    debug: false
+                });
+                
+                currentHls.loadSource(videoUrl);
+                currentHls.attachMedia(video);
+                
+                currentHls.on(Hls.Events.MANIFEST_PARSED, function(event, data) {
+                    loading.style.display = 'none';
+                    video.style.display = 'block';
+                    
+                    const quality = data.levels && data.levels.length > 0 ? 
+                        `${data.levels[data.levels.length - 1].height}p` : 'Auto';
+                    
+                    updateVideoInfo(video.duration, quality, 'HLS/M3U8');
+                    showSuccess('✨ Premium video loaded successfully!');
+                    
+                    video.play().catch(e => {
+                        showError('Video loaded but autoplay was blocked. Click play to start.');
+                    });
+                });
+                
+                currentHls.on(Hls.Events.LEVEL_SWITCHED, function(event, data) {
+                    const level = currentHls.levels[data.level];
+                    if (level) {
+                        document.getElementById('videoQuality').textContent = `${level.height}p`;
+                    }
+                });
+
+                currentHls.on(Hls.Events.ERROR, function(event, data) {
+                    loading.innerHTML = '<div class="loading-spinner"></div><div>🎬 Ready to play your premium video lesson</div>';
+                    if (data.fatal) {
+                        switch(data.type) {
+                            case Hls.ErrorTypes.NETWORK_ERROR:
+                                showError('Network error: Unable to load the video. Please check the URL and your internet connection.');
+                                break;
+                            case Hls.ErrorTypes.MEDIA_ERROR:
+                                showError('Media error: The video format is not supported or corrupted.');
+                                break;
+                            default:
+                                showError('Failed to load video: ' + data.details);
+                                break;
+                        }
+                    }
+                });
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                // Safari native HLS support
+                video.src = videoUrl;
+                setupVideoEvents('HLS/M3U8');
+            } else {
+                showError('HLS is not supported in this browser. Please use a modern browser like Chrome, Firefox, or Safari.');
+            }
+        }
+        
+        function loadRegularVideo(videoUrl) {
+            video.src = videoUrl;
+            setupVideoEvents('MP4/Regular');
+        }
+        
+        function setupVideoEvents(format) {
+            video.addEventListener('loadedmetadata', function() {
+                loading.style.display = 'none';
+                video.style.display = 'block';
+                updateVideoInfo(video.duration, 'Auto', format);
+                showSuccess('✨ Video loaded successfully!');
+                video.play().catch(e => {
+                    showError('Video loaded but autoplay was blocked. Click play to start.');
+                });
+            }, { once: true });
+            
+            video.addEventListener('error', function() {
+                loading.innerHTML = '<div class="loading-spinner"></div><div>🎬 Ready to play your premium video lesson</div>';
+                showError('Failed to load video. Please check the URL and try again.');
+            }, { once: true });
+        }
+
+        // Utility Functions
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        function updateVideoInfo(duration, quality, format) {
+            document.getElementById('videoDuration').textContent = formatDuration(duration);
+            document.getElementById('videoQuality').textContent = quality || 'Auto';
+            document.getElementById('videoFormat').textContent = format || 'M3U8';
+            videoInfo.classList.add('show');
+        }
+        
+        function formatDuration(seconds) {
+            if (!seconds || isNaN(seconds)) return '-';
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            
+            if (hrs > 0) {
+                return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function clearVideo() {
+            if (currentHls) {
+                currentHls.destroy();
+                currentHls = null;
+            }
+            
+            video.src = '';
+            video.style.display = 'none';
+            urlInput.value = '';
+            loading.innerHTML = '<div class="loading-spinner"></div><div>🎬 Ready to play your premium video lesson</div>';
+            loading.style.display = 'flex';
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            videoInfo.classList.remove('show');
+            isPasswordVerified = false;
+            pendingVideoUrl = null;
+            
+            showSuccess('Video player cleared successfully!');
+        }
+
+        function fullscreen() {
+            if (!video.src) {
+                showError('Please load a video first!');
+                return;
+            }
+            
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            } else if (video.webkitRequestFullscreen) {
+                video.webkitRequestFullscreen();
+            } else if (video.mozRequestFullScreen) {
+                video.mozRequestFullScreen();
+            } else if (video.msRequestFullscreen) {
+                video.msRequestFullscreen();
+            }
+        }
+
+        // Enhanced Event Listeners
+        urlInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                initiateVideoLoad();
+            }
+        });
+        
+        // Update video info when metadata loads
+        video.addEventListener('loadedmetadata', function() {
+            if (!videoInfo.classList.contains('show')) {
+                updateVideoInfo(video.duration, 'Auto', 'Standard');
+            }
+        });
+        
+        // Auto-save notes while typing
+        document.getElementById('notesArea')?.addEventListener('input', function() {
+            notes = this.value;
+            localStorage.setItem('videoNotes', notes);
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            
+            switch(e.key) {
+                case ' ':
+                    e.preventDefault();
+                    if (video.paused) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                    break;
+                case 'f':
+                case 'F':
+                    fullscreen();
+                    break;
+                case 'b':
+                case 'B':
+                    addBookmarkAtCurrentTime();
+                    break;
+                case 'n':
+                case 'N':
+                    toggleNotes();
+                    break;
+            }
+        });
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle')?.addEventListener('click', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        console.log('🎬 Study World Premium Player Loaded!');
+        console.log('Keyboard shortcuts: Space=Play/Pause, F=Fullscreen, B=Bookmark, N=Notes');
+    </script>
+</body>
+</html>

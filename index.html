@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study World - Free Education for Classes 9-12, JEE & NEET</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><i class="fas fa-graduation-cap"></i> Study World</h1>
+                    <p>Free Education Platform</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="auth-section">
+                    <div id="authButtons" class="auth-buttons">
+                        <button id="loginButton" class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                        <button id="signupButton" class="btn btn-primary" onclick="showSignupModal()">Sign Up</button>
+                    </div>
+                    <div id="userSection" class="user-section" style="display: none;">
+                        <div class="user-dropdown">
+                            <button class="user-btn" id="userMenuToggle">
+                                <i class="fas fa-user-circle"></i>
+                                <span id="userName">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div id="userMenu" class="user-menu">
+                                <a href="#" id="profileLink"><i class="fas fa-user"></i> Profile</a>
+                                <a href="#education"><i class="fas fa-book"></i> My Courses</a>
+                                <a href="#features"><i class="fas fa-star"></i> Features</a>
+                                <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Study World</h1>
+            <p>Your Gateway to Free Quality Education</p>
+            <p class="hero-subtitle">Comprehensive learning resources for Classes 9, 10, 11, 12, JEE & NEET</p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn btn-primary">Explore Features</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+                <button id="startLearningBtn" class="btn btn-accent">
+                    <i class="fas fa-play"></i> Start Learning
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-book-open"></i>
+        </div>
+    </section>
+
+    <!-- Education Content Section -->
+    <section id="education" class="courses">
+        <div class="container">
+            <h2>Free Education for Everyone</h2>
+            <p class="section-subtitle">Quality learning resources for students worldwide</p>
+            
+            <div class="course-grid">
+                <!-- Class 9 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Class 9</h3>
+                    <p>Foundation building for secondary education</p>
+                    <ul>
+                        <li>Mathematics</li>
+                        <li>Science</li>
+                        <li>Social Science</li>
+                        <li>English</li>
+                    </ul>
+                </div>
+
+                <!-- Class 10 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Class 10</h3>
+                    <p>Board exam preparation excellence</p>
+                    <ul>
+                        <li>CBSE/ICSE Board</li>
+                        <li>Mathematics</li>
+                        <li>Science</li>
+                        <li>Sample Papers</li>
+                    </ul>
+                </div>
+
+                <!-- Class 11 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Class 11</h3>
+                    <p>Advanced concepts preparation</p>
+                    <ul>
+                        <li>Physics</li>
+                        <li>Chemistry</li>
+                        <li>Mathematics</li>
+                        <li>Biology</li>
+                    </ul>
+                </div>
+
+                <!-- Class 12 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Class 12</h3>
+                    <p>Board exams and entrance preparation</p>
+                    <ul>
+                        <li>Board Preparation</li>
+                        <li>Entrance Ready</li>
+                        <li>All Subjects</li>
+                        <li>Mock Tests</li>
+                    </ul>
+                </div>
+
+                <!-- JEE -->
+                <div class="course-card featured">
+                    <div class="course-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>JEE Preparation</h3>
+                    <p>Engineering entrance exam mastery</p>
+                    <ul>
+                        <li>JEE Main & Advanced</li>
+                        <li>Physics, Chemistry, Maths</li>
+                        <li>Mock Tests</li>
+                        <li>Previous Year Papers</li>
+                    </ul>
+                </div>
+
+                <!-- NEET -->
+                <div class="course-card featured">
+                    <div class="course-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>NEET Preparation</h3>
+                    <p>Medical entrance exam excellence</p>
+                    <ul>
+                        <li>Physics, Chemistry, Biology</li>
+                        <li>NCERT Based</li>
+                        <li>Mock Tests</li>
+                        <li>Question Banks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Why Choose Study World?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-book"></i>
+                    <h3>Quality Content</h3>
+                    <p>Comprehensive study materials designed by expert educators</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile Friendly</h3>
+                    <p>Study anywhere, anytime with our responsive design</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Expert Teachers</h3>
+                    <p>Learn from experienced educators and subject matter experts</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your learning journey with detailed analytics</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Access</h3>
+                    <p>Learn at your own pace with round-the-clock access</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Completely Free</h3>
+                    <p>Quality education shouldn't cost a fortune</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3 id="studentCount">10,000+</h3>
+                    <p>Happy Students</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-book"></i>
+                    <h3 id="materialCount">500+</h3>
+                    <p>Study Materials</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3 id="subjectCount">50+</h3>
+                    <p>Subjects Covered</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-award"></i>
+                    <h3 id="successRate">95%</h3>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Features Section -->
+    <section class="premium-features">
+        <div class="container">
+            <h2>🌟 Premium Learning Experience</h2>
+            <p class="section-subtitle">Unlock your full potential with our advanced features</p>
+            
+            <div class="premium-grid">
+                <div class="premium-card">
+                    <div class="premium-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>HD Video Lectures</h3>
+                    <p>Crystal clear video content with interactive features and bookmarking capabilities.</p>
+                    <div class="premium-badge">NEW</div>
+                </div>
+                
+                <div class="premium-card">
+                    <div class="premium-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI-Powered Learning</h3>
+                    <p>Personalized study paths and intelligent recommendations based on your progress.</p>
+                    <div class="premium-badge">BETA</div>
+                </div>
+                
+                <div class="premium-card">
+                    <div class="premium-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Achievement System</h3>
+                    <p>Earn badges, track milestones, and compete with friends in learning challenges.</p>
+                    <div class="premium-badge">HOT</div>
+                </div>
+                
+                <div class="premium-card">
+                    <div class="premium-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Doubt Sessions</h3>
+                    <p>Real-time interaction with expert teachers and peer discussion forums.</p>
+                    <div class="premium-badge">LIVE</div>
+                </div>
+                
+                <div class="premium-card">
+                    <div class="premium-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Detailed performance insights, strength-weakness analysis, and progress tracking.</p>
+                </div>
+                
+                <div class="premium-card">
+                    <div class="premium-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Offline Learning</h3>
+                    <p>Download content for offline study and sync progress across all devices.</p>
+                </div>
+            </div>
+            
+            <div class="premium-cta">
+                <button id="premiumButton" class="btn btn-premium">
+                    <i class="fas fa-rocket"></i> Start Premium Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Study World</h2>
+                    <p>Study World is a revolutionary free education platform dedicated to providing high-quality learning resources for students from Classes 9 to 12, as well as those preparing for competitive exams like JEE and NEET.</p>
+                    
+                    <p>Our mission is to democratize education and make quality learning accessible to every student, regardless of their economic background. We believe that education is a fundamental right, not a privilege.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Comprehensive curriculum coverage</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Interactive learning materials</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Regular assessments and mock tests</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check"></i>
+                            <span>Expert doubt resolution</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p class="section-subtitle">Have questions? We're here to help!</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Us</h3>
+                        <p>support@studyworld.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Call Us</h3>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>Educational Hub, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Learning Journey?</h2>
+            <p>Join thousands of students who are already benefiting from our free education platform</p>
+            <div class="cta-buttons">
+                <a href="#education" class="btn btn-primary">Explore Education</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Welcome Back</h2>
+                <button class="close-btn" onclick="closeAuthModals()">&times;</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-input">
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="auth-links">
+                    <a href="#" onclick="showForgotPasswordModal()">Forgot Password?</a>
+                    <span>Don't have an account? <a href="#" onclick="showSignupModal()">Sign Up</a></span>
+                </div>
+            </form>
+            <div id="loginError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2><i class="fas fa-user-plus"></i> Join Study World</h2>
+                <button class="close-btn" onclick="closeAuthModals()">&times;</button>
+            </div>
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupName"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-input">
+                        <input type="password" id="signupPassword" required placeholder="Create a password (min 6 characters)" minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <div class="auth-links">
+                    <span>Already have an account? <a href="#" onclick="showLoginModal()">Login</a></span>
+                </div>
+            </form>
+            <div id="signupError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2><i class="fas fa-key"></i> Reset Password</h2>
+                <button class="close-btn" onclick="closeAuthModals()">&times;</button>
+            </div>
+            <form id="forgotPasswordForm" class="auth-form">
+                <p class="modal-description">Enter your email address and we'll send you a link to reset your password.</p>
+                <div class="form-group">
+                    <label for="forgotEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="forgotEmail" required placeholder="Enter your email">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-paper-plane"></i> Send Reset Email
+                </button>
+                <div class="auth-links">
+                    <a href="#" onclick="showLoginModal()">Back to Login</a>
+                </div>
+            </form>
+            <div id="forgotPasswordError" class="error-message"></div>
+            <div id="forgotPasswordSuccess" class="success-message"></div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2><i class="fas fa-user-cog"></i> Profile Settings</h2>
+                <button class="close-btn" onclick="closeAuthModals()">&times;</button>
+            </div>
+            <form id="profileForm" class="auth-form">
+                <div class="form-group">
+                    <label for="profileName"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="profileName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="profileEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="profileEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="newPassword"><i class="fas fa-lock"></i> New Password (Optional)</label>
+                    <div class="password-input">
+                        <input type="password" id="newPassword" placeholder="Leave blank to keep current password" minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePassword('newPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-buttons">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeAuthModals()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+            <div id="profileError" class="error-message"></div>
+            <div id="profileSuccess" class="success-message"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> Study World</h3>
+                    <p>Empowering students with free, quality education for a brighter future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Education</h4>
+                    <ul>
+                        <li><a href="#">Class 9 & 10</a></li>
+                        <li><a href="#">Class 11 & 12</a></li>
+                        <li><a href="#">JEE Preparation</a></li>
+                        <li><a href="#">NEET Preparation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Study World. All rights reserved.</p>
+                <p>Made with ❤️ by <a href="https://t.me/censored_politicss" target="_blank" class="creator-link">Krishan</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <!-- Firebase Configuration and Authentication Script -->
+    <script>
+        // Global modal functions - must be defined first
+        function showLoginModal() {
+            console.log('showLoginModal called');
+            const modal = document.getElementById('loginModal');
+            console.log('Login modal element:', modal);
+            if (modal) {
+                modal.style.display = 'flex';
+                console.log('Login modal should be visible now');
+            } else {
+                console.error('Login modal not found!');
+            }
+        }
+
+        function showSignupModal() {
+            console.log('showSignupModal called');
+            const modal = document.getElementById('signupModal');
+            console.log('Signup modal element:', modal);
+            if (modal) {
+                modal.style.display = 'flex';
+                console.log('Signup modal should be visible now');
+            } else {
+                console.error('Signup modal not found!');
+            }
+        }
+        
+        function showForgotPasswordModal() {
+            console.log('showForgotPasswordModal called');
+            const modal = document.getElementById('forgotPasswordModal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+        
+        function showProfileModal() {
+            console.log('showProfileModal called');
+            const modal = document.getElementById('profileModal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeAuthModals() {
+            console.log('closeAuthModals called');
+            const modals = ['loginModal', 'signupModal', 'forgotPasswordModal', 'profileModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleUserMenu() {
+            const menu = document.getElementById('userMenu');
+            if (menu) {
+                menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+        
+        function checkAuthAndRedirect() {
+            const user = window.auth ? window.auth.currentUser : null;
+            if (user) {
+                window.location.href = 'play.html';
+            } else {
+                showLoginModal();
+            }
+        }
+        
+        async function logout() {
+            try {
+                if (window.auth) {
+                    await window.auth.signOut();
+                    showSuccessMessage('Logged out successfully!');
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC196gfHmWwd5Kmf1J1B-MeXyo8kNLmjJw",
+            authDomain: "abhay-batch-7bf99.firebaseapp.com",
+            databaseURL: "https://abhay-batch-7bf99-default-rtdb.firebaseio.com",
+            projectId: "abhay-batch-7bf99",
+            storageBucket: "abhay-batch-7bf99.firebasestorage.app",
+            messagingSenderId: "101272560387",
+            appId: "1:101272560387:web:af41a012dd0f56218f7f36",
+            measurementId: "G-PTB1WT4Z7P"
+        };
+
+        // Initialize Firebase and set up event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Setting up event listeners');
+            
+            // Simple direct event handlers
+            const loginBtn = document.getElementById('loginButton');
+            const signupBtn = document.getElementById('signupButton');
+            
+            console.log('Login button:', loginBtn);
+            console.log('Signup button:', signupBtn);
+            
+            if (loginBtn) {
+                loginBtn.onclick = function() {
+                    console.log('Login button clicked!');
+                    showLoginModal();
+                };
+                console.log('Login button handler attached');
+            }
+            
+            if (signupBtn) {
+                signupBtn.onclick = function() {
+                    console.log('Signup button clicked!');
+                    showSignupModal();
+                };
+                console.log('Signup button handler attached');
+            }
+            
+            // Initialize Firebase
+            initializeFirebase();
+        });
+        
+        function initializeFirebase() {
+            try {
+                // Initialize Firebase
+                firebase.initializeApp(firebaseConfig);
+                window.auth = firebase.auth();
+                window.database = firebase.database();
+                
+                console.log('Firebase initialized successfully');
+                
+                // Authentication state observer
+                auth.onAuthStateChanged((user) => {
+                    if (user) {
+                        showUserSection(user);
+                        console.log('User is signed in:', user.email);
+                    } else {
+                        showAuthButtons();
+                        console.log('User is signed out');
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Firebase initialization error:', error);
+            }
+        }
+        
+        // Test function to verify modals work
+        function testModals() {
+            console.log('Testing modals...');
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            console.log('Login modal exists:', !!loginModal);
+            console.log('Signup modal exists:', !!signupModal);
+        }
+        
+        // Call test function after a short delay
+        setTimeout(testModals, 1000);
+
+        // Show/Hide UI elements based on auth state
+        function showUserSection(user) {
+            document.getElementById('authButtons').style.display = 'none';
+            document.getElementById('userSection').style.display = 'block';
+            
+            // Get user display name from database or use email with error handling
+            const userId = user.uid;
+            if (database) {
+                database.ref('users/' + userId).once('value').then((snapshot) => {
+                    const userData = snapshot.val();
+                    const displayName = userData ? userData.name : user.email.split('@')[0];
+                    document.getElementById('userName').textContent = displayName;
+                }).catch((error) => {
+                    console.log('Database read permission denied, using email fallback');
+                    // Fallback to email if database access is denied
+                    document.getElementById('userName').textContent = user.email.split('@')[0];
+                });
+            } else {
+                // Fallback if database is not available
+                document.getElementById('userName').textContent = user.email.split('@')[0];
+            }
+        }
+
+        function showAuthButtons() {
+            document.getElementById('authButtons').style.display = 'flex';
+            document.getElementById('userSection').style.display = 'none';
+        }
+        
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function closeAuthModals() {
+            const modals = ['loginModal', 'signupModal', 'forgotPasswordModal', 'profileModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            clearErrorMessages();
+            
+            // Reset all button states
+            document.querySelectorAll('.btn[disabled]').forEach(btn => {
+                btn.disabled = false;
+                if (btn.innerHTML.includes('fa-spinner')) {
+                    // Reset button text based on the form
+                    if (btn.closest('#loginForm')) {
+                        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                    } else if (btn.closest('#signupForm')) {
+                        btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+                    }
+                }
+            });
+        }
+
+        function clearErrorMessages() {
+            const errorElements = document.querySelectorAll('.error-message, .success-message');
+            errorElements.forEach(el => el.textContent = '');
+        }
+
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // User menu toggle
+        function toggleUserMenu() {
+            const menu = document.getElementById('userMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Close user menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const userDropdown = document.querySelector('.user-dropdown');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (!userDropdown.contains(event.target)) {
+                userMenu.style.display = 'none';
+            }
+        });
+
+        // Check authentication before redirecting - Fixed
+        function checkAuthAndRedirect() {
+            const user = auth.currentUser;
+            if (user) {
+                window.location.href = 'play.html';
+            } else {
+                showLoginModal();
+            }
+        }
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            // Clear previous errors
+            errorDiv.textContent = '';
+            
+            try {
+                // Show loading state
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+                submitBtn.disabled = true;
+                
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Try to update last login time, but don't fail if permissions are denied
+                try {
+                    if (database) {
+                        await database.ref('users/' + user.uid).update({
+                            lastLogin: firebase.database.ServerValue.TIMESTAMP
+                        });
+                    }
+                } catch (dbError) {
+                    console.log('Database write permission denied, but login successful');
+                }
+                
+                // Reset form
+                e.target.reset();
+                
+                // Restore button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                closeAuthModals();
+                
+                // Get user name for welcome message with fallback
+                let userName = user.email.split('@')[0];
+                try {
+                    if (database) {
+                        const snapshot = await database.ref('users/' + user.uid).once('value');
+                        const userData = snapshot.val();
+                        userName = userData?.name || userName;
+                    }
+                } catch (dbError) {
+                    console.log('Database read permission denied, using email fallback');
+                }
+                
+                showSuccessMessage(`Welcome back, ${userName}! You're now signed in.`);
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                // Restore button
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                submitBtn.disabled = false;
+                
+                errorDiv.textContent = getErrorMessage(error.code);
+            }
+        });
+
+        // Signup Form Handler
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorDiv = document.getElementById('signupError');
+            
+            // Clear previous errors
+            errorDiv.textContent = '';
+            
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match!';
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters long!';
+                return;
+            }
+            
+            try {
+                // Show loading state
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                submitBtn.disabled = true;
+                
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Try to save user data to database, but don't fail if permissions are denied
+                try {
+                    if (database) {
+                        await database.ref('users/' + user.uid).set({
+                            name: name,
+                            email: email,
+                            createdAt: firebase.database.ServerValue.TIMESTAMP,
+                            lastLogin: firebase.database.ServerValue.TIMESTAMP
+                        });
+                    }
+                } catch (dbError) {
+                    console.log('Database write permission denied, but account created successfully');
+                }
+                
+                // Update display name
+                try {
+                    await user.updateProfile({
+                        displayName: name
+                    });
+                } catch (profileError) {
+                    console.log('Profile update failed, but account created');
+                }
+                
+                // Reset form
+                e.target.reset();
+                
+                // Restore button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                closeAuthModals();
+                showSuccessMessage(`Welcome to Study World, ${name}! Your account has been created successfully.`);
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                
+                // Restore button
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+                submitBtn.disabled = false;
+                
+                errorDiv.textContent = getErrorMessage(error.code);
+            }
+        });
+
+        // Forgot Password Form Handler
+        document.getElementById('forgotPasswordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            const errorDiv = document.getElementById('forgotPasswordError');
+            const successDiv = document.getElementById('forgotPasswordSuccess');
+            
+            try {
+                await auth.sendPasswordResetEmail(email);
+                errorDiv.textContent = '';
+                successDiv.textContent = 'Password reset email sent! Check your inbox.';
+            } catch (error) {
+                successDiv.textContent = '';
+                errorDiv.textContent = getErrorMessage(error.code);
+            }
+        });
+
+        // Profile Form Handler
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+            
+            const name = document.getElementById('profileName').value;
+            const email = document.getElementById('profileEmail').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const errorDiv = document.getElementById('profileError');
+            const successDiv = document.getElementById('profileSuccess');
+            
+            try {
+                // Update email if changed
+                if (email !== user.email) {
+                    await user.updateEmail(email);
+                }
+                
+                // Update password if provided
+                if (newPassword.trim()) {
+                    await user.updatePassword(newPassword);
+                }
+                
+                // Update user data in database
+                await database.ref('users/' + user.uid).update({
+                    name: name,
+                    email: email,
+                    updatedAt: firebase.database.ServerValue.TIMESTAMP
+                });
+                
+                // Update display name
+                document.getElementById('userName').textContent = name;
+                
+                errorDiv.textContent = '';
+                successDiv.textContent = 'Profile updated successfully!';
+                
+                setTimeout(() => {
+                    closeAuthModals();
+                }, 2000);
+                
+            } catch (error) {
+                successDiv.textContent = '';
+                errorDiv.textContent = getErrorMessage(error.code);
+            }
+        });
+
+        // Logout function
+        async function logout() {
+            try {
+                await auth.signOut();
+                showSuccessMessage('Logged out successfully!');
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Enhanced Error message helper
+        function getErrorMessage(errorCode) {
+            const errorMessages = {
+                'auth/user-not-found': '😟 No account found with this email address. Please check your email or sign up.',
+                'auth/wrong-password': '🔒 Incorrect password. Please try again or reset your password.',
+                'auth/email-already-in-use': '✉️ An account already exists with this email address. Please login instead.',
+                'auth/weak-password': '🔑 Password should be at least 6 characters long and include numbers or symbols.',
+                'auth/invalid-email': '📮 Please enter a valid email address.',
+                'auth/too-many-requests': '⏰ Too many attempts. Please wait a few minutes and try again.',
+                'auth/requires-recent-login': '🔄 Please log out and log back in before changing your email or password.',
+                'auth/network-request-failed': '🌐 Network error. Please check your internet connection.',
+                'auth/user-disabled': '🚫 This account has been disabled. Please contact support.',
+                'auth/operation-not-allowed': '⚠️ This operation is not allowed. Please contact support.'
+            };
+            
+            return errorMessages[errorCode] || '⚠️ An unexpected error occurred. Please try again or contact support.';
+        }
+
+        // Enhanced success message helper
+        function showSuccessMessage(message) {
+            // Create temporary success notification
+            const notification = document.createElement('div');
+            notification.className = 'success-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-check-circle"></i> 
+                    <span>${message}</span>
+                </div>
+                <div class="notification-progress"></div>
+            `;
+            document.body.appendChild(notification);
+            
+            // Add entry animation
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Start progress bar animation
+            const progressBar = notification.querySelector('.notification-progress');
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 200);
+            
+            // Remove notification
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+            
+            // Add click to dismiss
+            notification.addEventListener('click', () => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            });
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.auth-modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    closeAuthModals();
+                }
+            });
+        });
+
+        console.log('🔥 Firebase Authentication initialized!');
+        
+        // Animated Counter Function
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                if (target > 1000) {
+                    element.textContent = Math.floor(current / 1000) + 'K+';
+                } else if (target < 1) {
+                    element.textContent = Math.floor(current * 100) + '%';
+                } else {
+                    element.textContent = Math.floor(current) + (target === 95 ? '%' : '+');
+                }
+            }, 16);
+        }
+        
+        // Intersection Observer for animations
+        const statsObserverOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statsSection = entry.target;
+                    
+                    // Animate counters
+                    animateCounter(document.getElementById('studentCount'), 12500);
+                    animateCounter(document.getElementById('materialCount'), 650);
+                    animateCounter(document.getElementById('subjectCount'), 75);
+                    animateCounter(document.getElementById('successRate'), 95);
+                    
+                    // Add animation classes
+                    const statItems = statsSection.querySelectorAll('.stat-item');
+                    statItems.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.style.animation = 'bounceIn 0.6s ease forwards';
+                        }, index * 100);
+                    });
+                    
+                    observer.unobserve(mainStatsSection);
+                }
+            });
+        }, statsObserverOptions);
+        
+        // Observe stats section
+        const mainStatsSection = document.querySelector('.stats');
+        if (mainStatsSection) {
+            statsObserver.observe(mainStatsSection);
+        }
+        
+        // Enhanced premium button with particles effect
+        function createParticles(button) {
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    background: #fff;
+                    border-radius: 50%;
+                    pointer-events: none;
+                    animation: particleFloat 1s ease-out forwards;
+                `;
+                
+                const rect = button.getBoundingClientRect();
+                particle.style.left = rect.left + rect.width / 2 + 'px';
+                particle.style.top = rect.top + rect.height / 2 + 'px';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    document.body.removeChild(particle);
+                }, 1000);
+            }
+        }
+        
+        // Add click effect to premium buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-premium')) {
+                createParticles(e.target);
+            }
+        });
+        
+        // Typing effect for hero text
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        
+        // Initialize typing effect when page loads
+        window.addEventListener('load', function() {
+            const heroTitle = document.querySelector('.hero-content h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                setTimeout(() => {
+                    typeWriter(heroTitle, originalText, 80);
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
